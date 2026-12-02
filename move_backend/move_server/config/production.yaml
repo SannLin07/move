@@ -1,0 +1,33 @@
+apiServer:
+  port: 8080
+  publicHost: move.example.invalid
+  publicPort: 443
+  publicScheme: https
+insightsServer:
+  port: 8081
+  publicHost: move.example.invalid
+  publicPort: 443
+  publicScheme: https
+webServer:
+  port: 8082
+  publicHost: move.example.invalid
+  publicPort: 443
+  publicScheme: https
+database:
+  host: localhost
+  port: 5432
+  name: move
+  user: move
+redis:
+  enabled: false
+sessionLogs:
+  persistentEnabled: false
+  consoleEnabled: true
+
+# Replace this placeholder with the exact Flutter origin or set SERVERPOD_ALLOWED_ORIGINS.
+allowedOrigins:
+  - https://move.example.invalid
+authCookie:
+  name: move_session
+  secure: true
+  sameSite: strict

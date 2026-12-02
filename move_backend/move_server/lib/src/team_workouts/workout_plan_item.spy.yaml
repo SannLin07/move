@@ -1,0 +1,22 @@
+class: WorkoutPlanItem
+table: move_workout_plan_item
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  versionId: UuidValue, relation(parent=move_workout_plan_version, onDelete=Cascade)
+  slotId: UuidValue
+  templateVersionId: UuidValue?, relation(parent=move_workout_template_version, onDelete=Restrict)
+  title: String
+  dayOffset: int
+  position: int
+indexes:
+  move_workout_plan_item_tenant_id:
+    fields: organizationId, id
+    unique: true
+  move_plan_item_position:
+    fields: versionId, position
+    unique: true
+  move_plan_item_slot:
+    fields: versionId, slotId
+    unique: true

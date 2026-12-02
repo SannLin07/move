@@ -1,0 +1,5 @@
+class: PlatformOverview
+fields:
+  organizationCount: int
+  activeOrganizationCount: int
+  userCount: int

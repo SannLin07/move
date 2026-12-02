@@ -1,0 +1,7 @@
+class: WorkoutSyncCommand
+fields:
+  operationId: UuidValue
+  workoutId: UuidValue
+  baseRevision: int
+  kind: String
+  payload: String?

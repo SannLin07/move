@@ -1,0 +1,19 @@
+class: ChangeEvent
+table: move_workout_change_event
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  assignmentId: UuidValue, relation(parent=move_workout_assignment, onDelete=Cascade)
+  workoutId: UuidValue
+  sequence: int
+  revision: int
+  payload: String?
+  recordedAt: DateTime
+indexes:
+  move_workout_change_scope:
+    fields: organizationId, sequence
+    unique: true
+  move_workout_change_assignment:
+    fields: assignmentId, revision
+    unique: true

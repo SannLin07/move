@@ -1,0 +1,34 @@
+apiServer:
+  port: 8080
+  publicHost: localhost
+  publicPort: 8080
+  publicScheme: http
+insightsServer:
+  port: 8081
+  publicHost: localhost
+  publicPort: 8081
+  publicScheme: http
+webServer:
+  port: 8082
+  publicHost: localhost
+  publicPort: 8082
+  publicScheme: http
+database:
+  host: localhost
+  port: 5432
+  name: move
+  user: move
+redis:
+  enabled: false
+sessionLogs:
+  persistentEnabled: false
+  consoleEnabled: true
+
+# Header auth is the default for the Flutter debug client.
+# For local cookie testing, serve Flutter on port 9000.
+allowedOrigins:
+  - http://localhost:9000
+authCookie:
+  name: move_session
+  secure: false
+  sameSite: strict

@@ -1,0 +1,24 @@
+class: AssignmentExercise
+table: move_assignment_exercise
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  assignmentId: UuidValue, relation(parent=move_workout_assignment, onDelete=Cascade)
+  position: int
+  name: String
+  exerciseId: UuidValue?, relation(parent=move_exercise, onDelete=Restrict)
+  instructions: String?
+  equipment: String?
+  mediaUrl: String?
+  sets: int
+  target: int
+  unit: String
+  restSeconds: int
+indexes:
+  move_assignment_exercise_position:
+    fields: assignmentId, position
+    unique: true
+  move_assignment_exercise_scope:
+    fields: organizationId, assignmentId, id
+    unique: true

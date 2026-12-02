@@ -1,0 +1,7 @@
+class: PrescriptionInput
+fields:
+  exerciseId: UuidValue
+  sets: int
+  target: int
+  unit: String
+  restSeconds: int

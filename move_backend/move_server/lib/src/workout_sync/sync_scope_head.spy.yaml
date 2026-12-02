@@ -1,0 +1,11 @@
+class: SyncScopeHead
+table: move_sync_scope_head
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  sequence: int
+indexes:
+  move_sync_head_scope:
+    fields: organizationId
+    unique: true

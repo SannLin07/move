@@ -1,0 +1,8 @@
+class: PlanRevision
+fields:
+  id: UuidValue
+  version: int
+  title: String
+  notes: String
+  publishedAt: DateTime
+  slots: List<PlanSlot>

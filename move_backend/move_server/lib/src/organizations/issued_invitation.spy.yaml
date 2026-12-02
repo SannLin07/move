@@ -1,0 +1,4 @@
+class: IssuedInvitation
+fields:
+  invitation: InvitationView
+  token: String

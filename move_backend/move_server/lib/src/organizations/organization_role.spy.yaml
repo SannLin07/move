@@ -1,0 +1,6 @@
+enum: OrganizationRole
+serialized: byName
+values:
+  - owner
+  - trainer
+  - member

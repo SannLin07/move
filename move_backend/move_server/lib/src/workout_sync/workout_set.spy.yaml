@@ -1,0 +1,15 @@
+class: WorkoutSet
+table: move_workout_set
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  assignmentId: UuidValue, relation(parent=move_workout_assignment, onDelete=Cascade)
+  sessionId: UuidValue, relation(parent=move_workout_session, onDelete=Cascade)
+  exerciseId: UuidValue, relation(parent=move_assignment_exercise, onDelete=Cascade)
+  ordinal: int
+  legacy: bool
+indexes:
+  move_workout_set_ordinal:
+    fields: sessionId, exerciseId, ordinal
+    unique: true

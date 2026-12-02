@@ -1,0 +1,13 @@
+class: ProgramView
+fields:
+  id: UuidValue
+  planId: UuidValue
+  versionId: UuidValue
+  version: int
+  latestVersion: int
+  title: String
+  memberId: UuidValue
+  startDay: String
+  planningTimezone: String
+  revision: int
+  editable: bool

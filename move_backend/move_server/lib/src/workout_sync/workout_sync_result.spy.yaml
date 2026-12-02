@@ -1,0 +1,5 @@
+class: WorkoutSyncResult
+fields:
+  operationId: UuidValue
+  code: String
+  revision: int?

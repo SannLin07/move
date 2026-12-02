@@ -1,0 +1,14 @@
+class: OrganizationSettings
+table: move_organization_settings
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  planningTimezone: String
+  memberInfoVisible: bool
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  move_settings_org_unique:
+    fields: organizationId
+    unique: true

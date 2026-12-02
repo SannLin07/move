@@ -1,0 +1,14 @@
+class: MutationReceipt
+table: move_workout_mutation_receipt
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  operationId: UuidValue
+  requestHash: String
+  result: String
+  revision: int?
+indexes:
+  move_workout_receipt_operation:
+    fields: organizationId, operationId
+    unique: true

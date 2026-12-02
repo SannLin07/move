@@ -1,0 +1,12 @@
+class: TeamWorkoutView
+fields:
+  id: UuidValue
+  memberId: UuidValue
+  programId: UuidValue?
+  title: String
+  day: String
+  planningTimezone: String
+  status: String
+  revision: int
+  editable: bool
+  exercises: List<PrescriptionView>?

@@ -1,0 +1,25 @@
+apiServer:
+  port: 9080
+  publicHost: localhost
+  publicPort: 9080
+  publicScheme: http
+insightsServer:
+  port: 9081
+  publicHost: localhost
+  publicPort: 9081
+  publicScheme: http
+webServer:
+  port: 9082
+  publicHost: localhost
+  publicPort: 9082
+  publicScheme: http
+database:
+  host: localhost
+  port: 5432
+  name: move_test
+  user: move
+redis:
+  enabled: false
+sessionLogs:
+  persistentEnabled: false
+  consoleEnabled: false

@@ -1,0 +1,8 @@
+class: TemplateRevision
+fields:
+  id: UuidValue
+  version: int
+  title: String
+  notes: String
+  publishedAt: DateTime
+  exercises: List<PrescriptionView>

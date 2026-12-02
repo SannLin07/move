@@ -1,0 +1,7 @@
+class: MemberView
+fields:
+  membershipId: UuidValue
+  displayName: String
+  email: String
+  role: OrganizationRole
+  status: MembershipStatus

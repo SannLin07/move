@@ -1,0 +1,20 @@
+class: WorkoutSession
+table: move_workout_session
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  assignmentId: UuidValue, relation(parent=move_workout_assignment, onDelete=Cascade)
+  memberMembershipId: UuidValue?
+  active: bool
+  startedAt: DateTime?
+  endedAt: DateTime?
+  restUntil: DateTime?
+  setUntil: DateTime?
+indexes:
+  move_workout_session_assignment:
+    fields: assignmentId
+    unique: true
+  move_workout_session_scope:
+    fields: organizationId, assignmentId, id
+    unique: true

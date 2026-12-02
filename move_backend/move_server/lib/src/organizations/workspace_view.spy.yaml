@@ -1,0 +1,12 @@
+class: WorkspaceView
+fields:
+  id: UuidValue
+  name: String
+  description: String
+  kind: OrganizationKind
+  active: bool
+  role: OrganizationRole?
+  membershipId: UuidValue?
+  planningTimezone: String
+  memberInfoVisible: bool
+  logo: ByteData?

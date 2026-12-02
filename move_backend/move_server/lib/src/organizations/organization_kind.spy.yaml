@@ -1,0 +1,5 @@
+enum: OrganizationKind
+serialized: byName
+values:
+  - personal
+  - team

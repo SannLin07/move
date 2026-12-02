@@ -1,0 +1,17 @@
+class: WorkoutPlan
+table: move_workout_plan
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  authorMembershipId: UuidValue?, relation(parent=move_organization_membership, onDelete=SetNull)
+  title: String
+  version: int
+  archived: bool
+  updatedAt: DateTime
+indexes:
+  move_workout_plan_tenant_id:
+    fields: organizationId, id
+    unique: true
+  move_workout_plan_catalog:
+    fields: organizationId, archived, title, id

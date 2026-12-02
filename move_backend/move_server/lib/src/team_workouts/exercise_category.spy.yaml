@@ -1,0 +1,17 @@
+class: ExerciseCategory
+table: move_exercise_category
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  name: String
+  nameKey: String
+  archived: bool
+  revision: int
+indexes:
+  move_exercise_category_tenant_id:
+    fields: organizationId, id
+    unique: true
+  move_category_name:
+    fields: organizationId, nameKey
+    unique: true

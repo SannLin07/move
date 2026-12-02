@@ -1,0 +1,9 @@
+class: AccountView
+fields:
+  id: UuidValue
+  email: String
+  displayName: String
+  locale: String
+  planningTimezone: String
+  image: ByteData?
+  platformAdministrator: bool

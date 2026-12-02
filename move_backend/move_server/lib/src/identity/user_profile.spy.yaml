@@ -1,0 +1,17 @@
+class: UserProfile
+table: move_user_profile
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  authUser: module:auth:AuthUser?, relation(onDelete=Cascade)
+  email: String
+  displayName: String
+  locale: String
+  planningTimezone: String
+  image: ByteData?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  move_profile_auth_unique:
+    fields: authUserId
+    unique: true

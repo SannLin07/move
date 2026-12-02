@@ -1,0 +1,105 @@
+/* AUTOMATICALLY GENERATED CODE DO NOT MODIFY */
+/*   To generate run: "serverpod generate"    */
+
+// ignore_for_file: implementation_imports
+// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: public_member_api_docs
+// ignore_for_file: type_literal_in_constant_pattern
+// ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:serverpod/serverpod.dart' as _is;
+
+abstract class PlatformOverview
+    implements _is.SerializableModel, _is.ProtocolSerialization {
+  PlatformOverview._({
+    required this.organizationCount,
+    required this.activeOrganizationCount,
+    required this.userCount,
+  });
+
+  factory PlatformOverview({
+    required int organizationCount,
+    required int activeOrganizationCount,
+    required int userCount,
+  }) = _PlatformOverviewImpl;
+
+  factory PlatformOverview.fromJson(Map<String, dynamic> jsonSerialization) {
+    return PlatformOverview(
+      organizationCount: jsonSerialization['organizationCount'] as int,
+      activeOrganizationCount:
+          jsonSerialization['activeOrganizationCount'] as int,
+      userCount: jsonSerialization['userCount'] as int,
+    );
+  }
+
+  int organizationCount;
+
+  int activeOrganizationCount;
+
+  int userCount;
+
+  /// Returns a shallow copy of this [PlatformOverview]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
+  PlatformOverview copyWith({
+    int? organizationCount,
+    int? activeOrganizationCount,
+    int? userCount,
+  });
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      '__className__': 'PlatformOverview',
+      'organizationCount': organizationCount,
+      'activeOrganizationCount': activeOrganizationCount,
+      'userCount': userCount,
+    };
+  }
+
+  @override
+  Map<String, dynamic> toJsonForProtocol() {
+    return {
+      '__className__': 'PlatformOverview',
+      'organizationCount': organizationCount,
+      'activeOrganizationCount': activeOrganizationCount,
+      'userCount': userCount,
+    };
+  }
+
+  @override
+  String toString() {
+    return _is.SerializationManager.encode(this);
+  }
+}
+
+class _PlatformOverviewImpl extends PlatformOverview {
+  _PlatformOverviewImpl({
+    required int organizationCount,
+    required int activeOrganizationCount,
+    required int userCount,
+  }) : super._(
+         organizationCount: organizationCount,
+         activeOrganizationCount: activeOrganizationCount,
+         userCount: userCount,
+       );
+
+  /// Returns a shallow copy of this [PlatformOverview]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
+  @override
+  PlatformOverview copyWith({
+    int? organizationCount,
+    int? activeOrganizationCount,
+    int? userCount,
+  }) {
+    return PlatformOverview(
+      organizationCount: organizationCount ?? this.organizationCount,
+      activeOrganizationCount:
+          activeOrganizationCount ?? this.activeOrganizationCount,
+      userCount: userCount ?? this.userCount,
+    );
+  }
+}

@@ -1,0 +1,8 @@
+enum: InvitationStatus
+serialized: byName
+values:
+  - pending
+  - accepted
+  - rejected
+  - cancelled
+  - expired

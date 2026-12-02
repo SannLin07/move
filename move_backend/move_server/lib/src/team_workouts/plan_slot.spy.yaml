@@ -1,0 +1,6 @@
+class: PlanSlot
+fields:
+  slotId: UuidValue
+  dayOffset: int
+  templateVersionId: UuidValue?
+  title: String

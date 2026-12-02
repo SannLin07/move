@@ -1,0 +1,8 @@
+class: WorkoutPublication
+fields:
+  id: UuidValue
+  versionId: UuidValue
+  version: int
+  title: String
+  archived: bool
+  editable: bool

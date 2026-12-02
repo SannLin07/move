@@ -1,0 +1,6 @@
+enum: MembershipStatus
+serialized: byName
+values:
+  - active
+  - suspended
+  - removed

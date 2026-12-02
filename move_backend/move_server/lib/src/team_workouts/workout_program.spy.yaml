@@ -1,0 +1,24 @@
+class: WorkoutProgram
+table: move_workout_program
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  authorMembershipId: UuidValue?, relation(parent=move_organization_membership, onDelete=SetNull)
+  memberMembershipId: UuidValue, relation(parent=move_organization_membership, onDelete=Cascade)
+  planId: UuidValue, relation(parent=move_workout_plan, onDelete=Restrict)
+  planVersionId: UuidValue, relation(parent=move_workout_plan_version, onDelete=Restrict)
+  requestId: UuidValue
+  startDay: String
+  planningTimezone: String
+  revision: int
+  createdAt: DateTime
+indexes:
+  move_workout_program_tenant_id:
+    fields: organizationId, id
+    unique: true
+  move_program_request:
+    fields: organizationId, requestId
+    unique: true
+  move_program_member:
+    fields: organizationId, memberMembershipId, startDay

@@ -1,0 +1,17 @@
+class: Organization
+table: move_organization
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  name: String
+  description: String
+  kind: OrganizationKind
+  active: bool
+  personalOwnerId: UuidValue?, relation(parent=move_user_profile, onDelete=Cascade)
+  logo: ByteData?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  move_org_personal_owner_unique:
+    fields: personalOwnerId
+    unique: true

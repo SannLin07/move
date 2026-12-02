@@ -1,0 +1,11 @@
+class: ExerciseView
+fields:
+  id: UuidValue
+  categoryId: UuidValue?
+  name: String
+  instructions: String
+  equipment: String
+  mediaUrl: String?
+  archived: bool
+  editable: bool
+  revision: int

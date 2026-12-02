@@ -1,0 +1,6 @@
+class: TrainerAssignmentView
+fields:
+  trainerMembershipId: UuidValue
+  memberMembershipId: UuidValue
+  trainerName: String
+  memberName: String

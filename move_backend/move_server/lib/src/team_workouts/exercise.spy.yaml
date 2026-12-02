@@ -1,0 +1,21 @@
+class: Exercise
+table: move_exercise
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  authorMembershipId: UuidValue?, relation(parent=move_organization_membership, onDelete=SetNull)
+  categoryId: UuidValue?, relation(parent=move_exercise_category, onDelete=Restrict)
+  name: String
+  instructions: String
+  equipment: String
+  mediaUrl: String?
+  archived: bool
+  revision: int
+  updatedAt: DateTime
+indexes:
+  move_exercise_tenant_id:
+    fields: organizationId, id
+    unique: true
+  move_exercise_catalog:
+    fields: organizationId, archived, name, id

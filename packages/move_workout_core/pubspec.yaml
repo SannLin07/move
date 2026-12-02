@@ -1,0 +1,5 @@
+name: move_workout_core
+description: Shared MOVE. workout model and sync validation.
+publish_to: none
+environment:
+  sdk: ^3.13.0

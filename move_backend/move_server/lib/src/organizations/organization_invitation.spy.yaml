@@ -1,0 +1,22 @@
+class: OrganizationInvitation
+table: move_organization_invitation
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  email: String
+  role: OrganizationRole
+  status: InvitationStatus
+  tokenHash: String?
+  expiresAt: DateTime
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  move_invite_org_email_unique:
+    fields: organizationId, email
+    unique: true
+  move_invite_token_unique:
+    fields: tokenHash
+    unique: true
+  move_invite_email_status:
+    fields: email, status

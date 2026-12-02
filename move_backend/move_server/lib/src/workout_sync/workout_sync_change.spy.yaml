@@ -1,0 +1,5 @@
+class: WorkoutSyncChange
+fields:
+  workoutId: UuidValue
+  revision: int
+  payload: String?

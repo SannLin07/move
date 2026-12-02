@@ -1,0 +1,14 @@
+class: TrainerMemberAssignment
+table: move_trainer_member_assignment
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  trainerMembershipId: UuidValue, relation(parent=move_organization_membership, onDelete=Cascade)
+  memberMembershipId: UuidValue, relation(parent=move_organization_membership, onDelete=Cascade)
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  move_trainer_assignment_unique:
+    fields: organizationId, trainerMembershipId, memberMembershipId
+    unique: true

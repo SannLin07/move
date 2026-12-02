@@ -1,0 +1,20 @@
+class: OrganizationMembership
+table: move_organization_membership
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  userProfileId: UuidValue, relation(parent=move_user_profile, onDelete=Cascade)
+  role: OrganizationRole
+  status: MembershipStatus
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  move_membership_org_profile_unique:
+    fields: organizationId, userProfileId
+    unique: true
+  move_membership_org_id_unique:
+    fields: organizationId, id
+    unique: true
+  move_membership_profile_status:
+    fields: userProfileId, status

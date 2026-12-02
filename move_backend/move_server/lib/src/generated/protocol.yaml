@@ -1,0 +1,77 @@
+account:
+  - getMe:
+  - updateProfile:
+  - setProfileImage:
+  - deleteAccount:
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+platformAdmin:
+  - overview:
+  - listOrganizations:
+  - deactivateOrganization:
+  - listUsers:
+  - setUserBlocked:
+invitations:
+  - invite:
+  - resend:
+  - listInvitations:
+  - listIncoming:
+  - cancel:
+  - accept:
+  - reject:
+memberships:
+  - listMembers:
+  - changeRole:
+  - setStatus:
+organizations:
+  - listWorkspaces:
+  - getWorkspace:
+  - createOrganization:
+  - updateOrganization:
+  - setLogo:
+  - deactivateOrganization:
+trainers:
+  - listAssignments:
+  - assignMember:
+  - removeAssignment:
+  - listAssignedMembers:
+  - getAssignedMember:
+exerciseLibrary:
+  - listCategories:
+  - saveCategory:
+  - listExercises:
+  - saveExercise:
+teamExecution:
+  - openWorkout:
+  - saveProgress:
+teamScheduling:
+  - listCoachingMembers:
+  - listSchedule:
+  - scheduledWorkout:
+  - scheduleWorkout:
+  - reviseSchedule:
+  - listPrograms:
+  - assignPlan:
+  - updateProgram:
+workoutPlans:
+  - listPlans:
+  - planHistory:
+  - planDetails:
+  - publishPlan:
+  - archivePlan:
+workoutTemplates:
+  - listTemplates:
+  - templateHistory:
+  - templateDetails:
+  - publishTemplate:
+  - archiveTemplate:
+workoutSync:
+  - pullChanges:
+  - pushCommands:

@@ -1,0 +1,9 @@
+class: InvitationView
+fields:
+  id: UuidValue
+  organizationId: UuidValue
+  organizationName: String
+  email: String
+  role: OrganizationRole
+  status: InvitationStatus
+  expiresAt: DateTime

@@ -1,0 +1,19 @@
+class: WorkoutTemplateVersion
+table: move_workout_template_version
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  authorMembershipId: UuidValue?, relation(parent=move_organization_membership, onDelete=SetNull)
+  sourceId: UuidValue, relation(parent=move_workout_template, onDelete=Cascade)
+  number: int
+  title: String
+  notes: String
+  publishedAt: DateTime
+indexes:
+  move_workout_template_version_tenant_id:
+    fields: organizationId, id
+    unique: true
+  move_workout_template_version_number:
+    fields: sourceId, number
+    unique: true

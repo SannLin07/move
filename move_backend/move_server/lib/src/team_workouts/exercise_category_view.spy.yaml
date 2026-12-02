@@ -1,0 +1,6 @@
+class: ExerciseCategoryView
+fields:
+  id: UuidValue
+  name: String
+  archived: bool
+  revision: int

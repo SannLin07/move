@@ -1,0 +1,4 @@
+class: TeamExecutionState
+fields:
+  revision: int
+  payload: String

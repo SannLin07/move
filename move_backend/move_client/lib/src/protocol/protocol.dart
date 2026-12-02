@@ -1,0 +1,691 @@
+/* AUTOMATICALLY GENERATED CODE DO NOT MODIFY */
+/*   To generate run: "serverpod generate"    */
+
+// ignore_for_file: implementation_imports
+// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: public_member_api_docs
+// ignore_for_file: type_literal_in_constant_pattern
+// ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+// ignore_for_file: dead_code, unnecessary_type_check
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:move_client/src/protocol/identity/platform_user_view.dart'
+    as _in9t387l;
+import 'package:move_client/src/protocol/organizations/invitation_view.dart'
+    as _imerczcn;
+import 'package:move_client/src/protocol/organizations/member_view.dart'
+    as _itj2ljly;
+import 'package:move_client/src/protocol/organizations/trainer_assignment_view.dart'
+    as _ir84wm0s;
+import 'package:move_client/src/protocol/organizations/workspace_view.dart'
+    as _iu2oe3ac;
+import 'package:move_client/src/protocol/team_workouts/exercise_category_view.dart'
+    as _ijq3qztw;
+import 'package:move_client/src/protocol/team_workouts/exercise_view.dart'
+    as _i9rfea7w;
+import 'package:move_client/src/protocol/team_workouts/plan_slot.dart'
+    as _i6lsmr6q;
+import 'package:move_client/src/protocol/team_workouts/prescription_input.dart'
+    as _il81plew;
+import 'package:move_client/src/protocol/team_workouts/program_view.dart'
+    as _i6ytxi9l;
+import 'package:move_client/src/protocol/team_workouts/team_workout_view.dart'
+    as _ivob0tun;
+import 'package:move_client/src/protocol/team_workouts/workout_publication.dart'
+    as _i56eds4c;
+import 'package:move_client/src/protocol/workout_sync/workout_sync_command.dart'
+    as _i9iiveoe;
+import 'package:move_client/src/protocol/workout_sync/workout_sync_result.dart'
+    as _ihlkhe0d;
+import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+    as _iacc;
+import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
+    as _iaic;
+import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'identity/account_view.dart' as _i07ldj1h;
+import 'identity/move_exception.dart' as _ib0wkw9q;
+import 'identity/platform_overview.dart' as _iagkxure;
+import 'identity/platform_user_view.dart' as _impboc20;
+import 'organizations/invitation_status.dart' as _ikwwlf5e;
+import 'organizations/invitation_view.dart' as _i4z27muj;
+import 'organizations/issued_invitation.dart' as _iib0g5n6;
+import 'organizations/member_view.dart' as _ipwy9l4f;
+import 'organizations/membership_status.dart' as _ion9hlhw;
+import 'organizations/organization_kind.dart' as _iqmfk8dv;
+import 'organizations/organization_role.dart' as _i6h9plj5;
+import 'organizations/trainer_assignment_view.dart' as _i98okt86;
+import 'organizations/workspace_view.dart' as _irm5yydf;
+import 'team_workouts/exercise_category_view.dart' as _iovmkemh;
+import 'team_workouts/exercise_view.dart' as _ivhaa6nu;
+import 'team_workouts/plan_revision.dart' as _icyr8b1h;
+import 'team_workouts/plan_slot.dart' as _i7rh3l8d;
+import 'team_workouts/prescription_input.dart' as _iixxcxm7;
+import 'team_workouts/prescription_view.dart' as _i15ahg40;
+import 'team_workouts/program_view.dart' as _ik5m6rjt;
+import 'team_workouts/team_execution_state.dart' as _iyqbdl4h;
+import 'team_workouts/team_workout_view.dart' as _ir1auw9d;
+import 'team_workouts/template_revision.dart' as _iqp53l7r;
+import 'team_workouts/workout_publication.dart' as _i0fm9y76;
+import 'workout_sync/workout_sync_change.dart' as _i83p8icf;
+import 'workout_sync/workout_sync_command.dart' as _ibbdrkck;
+import 'workout_sync/workout_sync_page.dart' as _i9xpc5h4;
+import 'workout_sync/workout_sync_result.dart' as _ih9sb8u2;
+export 'identity/account_view.dart';
+export 'identity/move_exception.dart';
+export 'identity/platform_overview.dart';
+export 'identity/platform_user_view.dart';
+export 'organizations/invitation_status.dart';
+export 'organizations/invitation_view.dart';
+export 'organizations/issued_invitation.dart';
+export 'organizations/member_view.dart';
+export 'organizations/membership_status.dart';
+export 'organizations/organization_kind.dart';
+export 'organizations/organization_role.dart';
+export 'organizations/trainer_assignment_view.dart';
+export 'organizations/workspace_view.dart';
+export 'team_workouts/exercise_category_view.dart';
+export 'team_workouts/exercise_view.dart';
+export 'team_workouts/plan_revision.dart';
+export 'team_workouts/plan_slot.dart';
+export 'team_workouts/prescription_input.dart';
+export 'team_workouts/prescription_view.dart';
+export 'team_workouts/program_view.dart';
+export 'team_workouts/team_execution_state.dart';
+export 'team_workouts/team_workout_view.dart';
+export 'team_workouts/template_revision.dart';
+export 'team_workouts/workout_publication.dart';
+export 'workout_sync/workout_sync_change.dart';
+export 'workout_sync/workout_sync_command.dart';
+export 'workout_sync/workout_sync_page.dart';
+export 'workout_sync/workout_sync_result.dart';
+export 'client.dart';
+
+class Protocol extends _isc.SerializationManager {
+  Protocol._();
+
+  factory Protocol() => _instance;
+
+  static final Protocol _instance = Protocol._().._registerHostProtocols();
+
+  static String? getClassNameFromObjectJson(dynamic data) {
+    if (data is! Map) return null;
+    final className = data['__className__'] as String?;
+    return className;
+  }
+
+  @override
+  T deserialize<T>(dynamic data, [Type? t]) {
+    t ??= T;
+
+    final dataClassName = getClassNameFromObjectJson(data);
+    if (dataClassName != null && dataClassName != getClassNameForType(t)) {
+      try {
+        return deserializeByClassName({
+          'className': dataClassName,
+          'data': data,
+        });
+      } on _isc.DeserializationClassNameNotFoundException catch (_) {
+        // If the className is not recognized (e.g., older client receiving
+        // data with a new subtype), fall back to deserializing without the
+        // className, using the expected type T.
+      }
+    }
+
+    if (t == _i07ldj1h.AccountView) {
+      return _i07ldj1h.AccountView.fromJson(data) as T;
+    }
+    if (t == _ib0wkw9q.MoveException) {
+      return _ib0wkw9q.MoveException.fromJson(data) as T;
+    }
+    if (t == _iagkxure.PlatformOverview) {
+      return _iagkxure.PlatformOverview.fromJson(data) as T;
+    }
+    if (t == _impboc20.PlatformUserView) {
+      return _impboc20.PlatformUserView.fromJson(data) as T;
+    }
+    if (t == _ikwwlf5e.InvitationStatus) {
+      return _ikwwlf5e.InvitationStatus.fromJson(data) as T;
+    }
+    if (t == _i4z27muj.InvitationView) {
+      return _i4z27muj.InvitationView.fromJson(data) as T;
+    }
+    if (t == _iib0g5n6.IssuedInvitation) {
+      return _iib0g5n6.IssuedInvitation.fromJson(data) as T;
+    }
+    if (t == _ipwy9l4f.MemberView) {
+      return _ipwy9l4f.MemberView.fromJson(data) as T;
+    }
+    if (t == _ion9hlhw.MembershipStatus) {
+      return _ion9hlhw.MembershipStatus.fromJson(data) as T;
+    }
+    if (t == _iqmfk8dv.OrganizationKind) {
+      return _iqmfk8dv.OrganizationKind.fromJson(data) as T;
+    }
+    if (t == _i6h9plj5.OrganizationRole) {
+      return _i6h9plj5.OrganizationRole.fromJson(data) as T;
+    }
+    if (t == _i98okt86.TrainerAssignmentView) {
+      return _i98okt86.TrainerAssignmentView.fromJson(data) as T;
+    }
+    if (t == _irm5yydf.WorkspaceView) {
+      return _irm5yydf.WorkspaceView.fromJson(data) as T;
+    }
+    if (t == _iovmkemh.ExerciseCategoryView) {
+      return _iovmkemh.ExerciseCategoryView.fromJson(data) as T;
+    }
+    if (t == _ivhaa6nu.ExerciseView) {
+      return _ivhaa6nu.ExerciseView.fromJson(data) as T;
+    }
+    if (t == _icyr8b1h.PlanRevision) {
+      return _icyr8b1h.PlanRevision.fromJson(data) as T;
+    }
+    if (t == _i7rh3l8d.PlanSlot) {
+      return _i7rh3l8d.PlanSlot.fromJson(data) as T;
+    }
+    if (t == _iixxcxm7.PrescriptionInput) {
+      return _iixxcxm7.PrescriptionInput.fromJson(data) as T;
+    }
+    if (t == _i15ahg40.PrescriptionView) {
+      return _i15ahg40.PrescriptionView.fromJson(data) as T;
+    }
+    if (t == _ik5m6rjt.ProgramView) {
+      return _ik5m6rjt.ProgramView.fromJson(data) as T;
+    }
+    if (t == _iyqbdl4h.TeamExecutionState) {
+      return _iyqbdl4h.TeamExecutionState.fromJson(data) as T;
+    }
+    if (t == _ir1auw9d.TeamWorkoutView) {
+      return _ir1auw9d.TeamWorkoutView.fromJson(data) as T;
+    }
+    if (t == _iqp53l7r.TemplateRevision) {
+      return _iqp53l7r.TemplateRevision.fromJson(data) as T;
+    }
+    if (t == _i0fm9y76.WorkoutPublication) {
+      return _i0fm9y76.WorkoutPublication.fromJson(data) as T;
+    }
+    if (t == _i83p8icf.WorkoutSyncChange) {
+      return _i83p8icf.WorkoutSyncChange.fromJson(data) as T;
+    }
+    if (t == _ibbdrkck.WorkoutSyncCommand) {
+      return _ibbdrkck.WorkoutSyncCommand.fromJson(data) as T;
+    }
+    if (t == _i9xpc5h4.WorkoutSyncPage) {
+      return _i9xpc5h4.WorkoutSyncPage.fromJson(data) as T;
+    }
+    if (t == _ih9sb8u2.WorkoutSyncResult) {
+      return _ih9sb8u2.WorkoutSyncResult.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_i07ldj1h.AccountView?>()) {
+      return (data != null ? _i07ldj1h.AccountView.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ib0wkw9q.MoveException?>()) {
+      return (data != null ? _ib0wkw9q.MoveException.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iagkxure.PlatformOverview?>()) {
+      return (data != null ? _iagkxure.PlatformOverview.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_impboc20.PlatformUserView?>()) {
+      return (data != null ? _impboc20.PlatformUserView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ikwwlf5e.InvitationStatus?>()) {
+      return (data != null ? _ikwwlf5e.InvitationStatus.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i4z27muj.InvitationView?>()) {
+      return (data != null ? _i4z27muj.InvitationView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iib0g5n6.IssuedInvitation?>()) {
+      return (data != null ? _iib0g5n6.IssuedInvitation.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ipwy9l4f.MemberView?>()) {
+      return (data != null ? _ipwy9l4f.MemberView.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ion9hlhw.MembershipStatus?>()) {
+      return (data != null ? _ion9hlhw.MembershipStatus.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iqmfk8dv.OrganizationKind?>()) {
+      return (data != null ? _iqmfk8dv.OrganizationKind.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i6h9plj5.OrganizationRole?>()) {
+      return (data != null ? _i6h9plj5.OrganizationRole.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i98okt86.TrainerAssignmentView?>()) {
+      return (data != null
+              ? _i98okt86.TrainerAssignmentView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_irm5yydf.WorkspaceView?>()) {
+      return (data != null ? _irm5yydf.WorkspaceView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iovmkemh.ExerciseCategoryView?>()) {
+      return (data != null
+              ? _iovmkemh.ExerciseCategoryView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ivhaa6nu.ExerciseView?>()) {
+      return (data != null ? _ivhaa6nu.ExerciseView.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_icyr8b1h.PlanRevision?>()) {
+      return (data != null ? _icyr8b1h.PlanRevision.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i7rh3l8d.PlanSlot?>()) {
+      return (data != null ? _i7rh3l8d.PlanSlot.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iixxcxm7.PrescriptionInput?>()) {
+      return (data != null ? _iixxcxm7.PrescriptionInput.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i15ahg40.PrescriptionView?>()) {
+      return (data != null ? _i15ahg40.PrescriptionView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ik5m6rjt.ProgramView?>()) {
+      return (data != null ? _ik5m6rjt.ProgramView.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iyqbdl4h.TeamExecutionState?>()) {
+      return (data != null ? _iyqbdl4h.TeamExecutionState.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ir1auw9d.TeamWorkoutView?>()) {
+      return (data != null ? _ir1auw9d.TeamWorkoutView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iqp53l7r.TemplateRevision?>()) {
+      return (data != null ? _iqp53l7r.TemplateRevision.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i0fm9y76.WorkoutPublication?>()) {
+      return (data != null ? _i0fm9y76.WorkoutPublication.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i83p8icf.WorkoutSyncChange?>()) {
+      return (data != null ? _i83p8icf.WorkoutSyncChange.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ibbdrkck.WorkoutSyncCommand?>()) {
+      return (data != null ? _ibbdrkck.WorkoutSyncCommand.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i9xpc5h4.WorkoutSyncPage?>()) {
+      return (data != null ? _i9xpc5h4.WorkoutSyncPage.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ih9sb8u2.WorkoutSyncResult?>()) {
+      return (data != null ? _ih9sb8u2.WorkoutSyncResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_i7rh3l8d.PlanSlot>) {
+      return (data as List)
+              .map((e) => deserialize<_i7rh3l8d.PlanSlot>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i15ahg40.PrescriptionView>) {
+      return (data as List)
+              .map((e) => deserialize<_i15ahg40.PrescriptionView>(e))
+              .toList()
+          as T;
+    }
+    if (t == _isc.getType<List<_i15ahg40.PrescriptionView>?>()) {
+      return (data != null
+              ? (data as List)
+                    .map((e) => deserialize<_i15ahg40.PrescriptionView>(e))
+                    .toList()
+              : null)
+          as T;
+    }
+    if (t == List<_i83p8icf.WorkoutSyncChange>) {
+      return (data as List)
+              .map((e) => deserialize<_i83p8icf.WorkoutSyncChange>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iu2oe3ac.WorkspaceView>) {
+      return (data as List)
+              .map((e) => deserialize<_iu2oe3ac.WorkspaceView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_in9t387l.PlatformUserView>) {
+      return (data as List)
+              .map((e) => deserialize<_in9t387l.PlatformUserView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_imerczcn.InvitationView>) {
+      return (data as List)
+              .map((e) => deserialize<_imerczcn.InvitationView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_itj2ljly.MemberView>) {
+      return (data as List)
+              .map((e) => deserialize<_itj2ljly.MemberView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ir84wm0s.TrainerAssignmentView>) {
+      return (data as List)
+              .map((e) => deserialize<_ir84wm0s.TrainerAssignmentView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ijq3qztw.ExerciseCategoryView>) {
+      return (data as List)
+              .map((e) => deserialize<_ijq3qztw.ExerciseCategoryView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i9rfea7w.ExerciseView>) {
+      return (data as List)
+              .map((e) => deserialize<_i9rfea7w.ExerciseView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ivob0tun.TeamWorkoutView>) {
+      return (data as List)
+              .map((e) => deserialize<_ivob0tun.TeamWorkoutView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i6ytxi9l.ProgramView>) {
+      return (data as List)
+              .map((e) => deserialize<_i6ytxi9l.ProgramView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i56eds4c.WorkoutPublication>) {
+      return (data as List)
+              .map((e) => deserialize<_i56eds4c.WorkoutPublication>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i6lsmr6q.PlanSlot>) {
+      return (data as List)
+              .map((e) => deserialize<_i6lsmr6q.PlanSlot>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_il81plew.PrescriptionInput>) {
+      return (data as List)
+              .map((e) => deserialize<_il81plew.PrescriptionInput>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ihlkhe0d.WorkoutSyncResult>) {
+      return (data as List)
+              .map((e) => deserialize<_ihlkhe0d.WorkoutSyncResult>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i9iiveoe.WorkoutSyncCommand>) {
+      return (data as List)
+              .map((e) => deserialize<_i9iiveoe.WorkoutSyncCommand>(e))
+              .toList()
+          as T;
+    }
+    try {
+      return _iacc.Protocol().deserialize<T>(data, t);
+    } on _isc.DeserializationTypeNotFoundException catch (_) {}
+    try {
+      return _iaic.Protocol().deserialize<T>(data, t);
+    } on _isc.DeserializationTypeNotFoundException catch (_) {}
+    return super.deserialize<T>(data, t);
+  }
+
+  static String? getClassNameForType(Type type) {
+    return switch (type) {
+      _i07ldj1h.AccountView => 'AccountView',
+      _ib0wkw9q.MoveException => 'MoveException',
+      _iagkxure.PlatformOverview => 'PlatformOverview',
+      _impboc20.PlatformUserView => 'PlatformUserView',
+      _ikwwlf5e.InvitationStatus => 'InvitationStatus',
+      _i4z27muj.InvitationView => 'InvitationView',
+      _iib0g5n6.IssuedInvitation => 'IssuedInvitation',
+      _ipwy9l4f.MemberView => 'MemberView',
+      _ion9hlhw.MembershipStatus => 'MembershipStatus',
+      _iqmfk8dv.OrganizationKind => 'OrganizationKind',
+      _i6h9plj5.OrganizationRole => 'OrganizationRole',
+      _i98okt86.TrainerAssignmentView => 'TrainerAssignmentView',
+      _irm5yydf.WorkspaceView => 'WorkspaceView',
+      _iovmkemh.ExerciseCategoryView => 'ExerciseCategoryView',
+      _ivhaa6nu.ExerciseView => 'ExerciseView',
+      _icyr8b1h.PlanRevision => 'PlanRevision',
+      _i7rh3l8d.PlanSlot => 'PlanSlot',
+      _iixxcxm7.PrescriptionInput => 'PrescriptionInput',
+      _i15ahg40.PrescriptionView => 'PrescriptionView',
+      _ik5m6rjt.ProgramView => 'ProgramView',
+      _iyqbdl4h.TeamExecutionState => 'TeamExecutionState',
+      _ir1auw9d.TeamWorkoutView => 'TeamWorkoutView',
+      _iqp53l7r.TemplateRevision => 'TemplateRevision',
+      _i0fm9y76.WorkoutPublication => 'WorkoutPublication',
+      _i83p8icf.WorkoutSyncChange => 'WorkoutSyncChange',
+      _ibbdrkck.WorkoutSyncCommand => 'WorkoutSyncCommand',
+      _i9xpc5h4.WorkoutSyncPage => 'WorkoutSyncPage',
+      _ih9sb8u2.WorkoutSyncResult => 'WorkoutSyncResult',
+      _ => null,
+    };
+  }
+
+  @override
+  String? getClassNameForObject(Object? data) {
+    String? className = super.getClassNameForObject(data);
+    if (className != null) return className;
+
+    if (data is Map<String, dynamic> && data['__className__'] is String) {
+      return (data['__className__'] as String).replaceFirst('move.', '');
+    }
+
+    switch (data) {
+      case _i07ldj1h.AccountView():
+        return 'AccountView';
+      case _ib0wkw9q.MoveException():
+        return 'MoveException';
+      case _iagkxure.PlatformOverview():
+        return 'PlatformOverview';
+      case _impboc20.PlatformUserView():
+        return 'PlatformUserView';
+      case _ikwwlf5e.InvitationStatus():
+        return 'InvitationStatus';
+      case _i4z27muj.InvitationView():
+        return 'InvitationView';
+      case _iib0g5n6.IssuedInvitation():
+        return 'IssuedInvitation';
+      case _ipwy9l4f.MemberView():
+        return 'MemberView';
+      case _ion9hlhw.MembershipStatus():
+        return 'MembershipStatus';
+      case _iqmfk8dv.OrganizationKind():
+        return 'OrganizationKind';
+      case _i6h9plj5.OrganizationRole():
+        return 'OrganizationRole';
+      case _i98okt86.TrainerAssignmentView():
+        return 'TrainerAssignmentView';
+      case _irm5yydf.WorkspaceView():
+        return 'WorkspaceView';
+      case _iovmkemh.ExerciseCategoryView():
+        return 'ExerciseCategoryView';
+      case _ivhaa6nu.ExerciseView():
+        return 'ExerciseView';
+      case _icyr8b1h.PlanRevision():
+        return 'PlanRevision';
+      case _i7rh3l8d.PlanSlot():
+        return 'PlanSlot';
+      case _iixxcxm7.PrescriptionInput():
+        return 'PrescriptionInput';
+      case _i15ahg40.PrescriptionView():
+        return 'PrescriptionView';
+      case _ik5m6rjt.ProgramView():
+        return 'ProgramView';
+      case _iyqbdl4h.TeamExecutionState():
+        return 'TeamExecutionState';
+      case _ir1auw9d.TeamWorkoutView():
+        return 'TeamWorkoutView';
+      case _iqp53l7r.TemplateRevision():
+        return 'TemplateRevision';
+      case _i0fm9y76.WorkoutPublication():
+        return 'WorkoutPublication';
+      case _i83p8icf.WorkoutSyncChange():
+        return 'WorkoutSyncChange';
+      case _ibbdrkck.WorkoutSyncCommand():
+        return 'WorkoutSyncCommand';
+      case _i9xpc5h4.WorkoutSyncPage():
+        return 'WorkoutSyncPage';
+      case _ih9sb8u2.WorkoutSyncResult():
+        return 'WorkoutSyncResult';
+    }
+    className = _iacc.Protocol().getClassNameForObject(data);
+    if (className != null) {
+      return className.contains('.')
+          ? className
+          : 'serverpod_auth_core.$className';
+    }
+    className = _iaic.Protocol().getClassNameForObject(data);
+    if (className != null) {
+      return className.contains('.')
+          ? className
+          : 'serverpod_auth_idp.$className';
+    }
+    return null;
+  }
+
+  @override
+  dynamic deserializeByClassName(Map<String, dynamic> data) {
+    var dataClassName = data['className'];
+    if (dataClassName is! String) {
+      return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'AccountView') {
+      return deserialize<_i07ldj1h.AccountView>(data['data']);
+    }
+    if (dataClassName == 'MoveException') {
+      return deserialize<_ib0wkw9q.MoveException>(data['data']);
+    }
+    if (dataClassName == 'PlatformOverview') {
+      return deserialize<_iagkxure.PlatformOverview>(data['data']);
+    }
+    if (dataClassName == 'PlatformUserView') {
+      return deserialize<_impboc20.PlatformUserView>(data['data']);
+    }
+    if (dataClassName == 'InvitationStatus') {
+      return deserialize<_ikwwlf5e.InvitationStatus>(data['data']);
+    }
+    if (dataClassName == 'InvitationView') {
+      return deserialize<_i4z27muj.InvitationView>(data['data']);
+    }
+    if (dataClassName == 'IssuedInvitation') {
+      return deserialize<_iib0g5n6.IssuedInvitation>(data['data']);
+    }
+    if (dataClassName == 'MemberView') {
+      return deserialize<_ipwy9l4f.MemberView>(data['data']);
+    }
+    if (dataClassName == 'MembershipStatus') {
+      return deserialize<_ion9hlhw.MembershipStatus>(data['data']);
+    }
+    if (dataClassName == 'OrganizationKind') {
+      return deserialize<_iqmfk8dv.OrganizationKind>(data['data']);
+    }
+    if (dataClassName == 'OrganizationRole') {
+      return deserialize<_i6h9plj5.OrganizationRole>(data['data']);
+    }
+    if (dataClassName == 'TrainerAssignmentView') {
+      return deserialize<_i98okt86.TrainerAssignmentView>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceView') {
+      return deserialize<_irm5yydf.WorkspaceView>(data['data']);
+    }
+    if (dataClassName == 'ExerciseCategoryView') {
+      return deserialize<_iovmkemh.ExerciseCategoryView>(data['data']);
+    }
+    if (dataClassName == 'ExerciseView') {
+      return deserialize<_ivhaa6nu.ExerciseView>(data['data']);
+    }
+    if (dataClassName == 'PlanRevision') {
+      return deserialize<_icyr8b1h.PlanRevision>(data['data']);
+    }
+    if (dataClassName == 'PlanSlot') {
+      return deserialize<_i7rh3l8d.PlanSlot>(data['data']);
+    }
+    if (dataClassName == 'PrescriptionInput') {
+      return deserialize<_iixxcxm7.PrescriptionInput>(data['data']);
+    }
+    if (dataClassName == 'PrescriptionView') {
+      return deserialize<_i15ahg40.PrescriptionView>(data['data']);
+    }
+    if (dataClassName == 'ProgramView') {
+      return deserialize<_ik5m6rjt.ProgramView>(data['data']);
+    }
+    if (dataClassName == 'TeamExecutionState') {
+      return deserialize<_iyqbdl4h.TeamExecutionState>(data['data']);
+    }
+    if (dataClassName == 'TeamWorkoutView') {
+      return deserialize<_ir1auw9d.TeamWorkoutView>(data['data']);
+    }
+    if (dataClassName == 'TemplateRevision') {
+      return deserialize<_iqp53l7r.TemplateRevision>(data['data']);
+    }
+    if (dataClassName == 'WorkoutPublication') {
+      return deserialize<_i0fm9y76.WorkoutPublication>(data['data']);
+    }
+    if (dataClassName == 'WorkoutSyncChange') {
+      return deserialize<_i83p8icf.WorkoutSyncChange>(data['data']);
+    }
+    if (dataClassName == 'WorkoutSyncCommand') {
+      return deserialize<_ibbdrkck.WorkoutSyncCommand>(data['data']);
+    }
+    if (dataClassName == 'WorkoutSyncPage') {
+      return deserialize<_i9xpc5h4.WorkoutSyncPage>(data['data']);
+    }
+    if (dataClassName == 'WorkoutSyncResult') {
+      return deserialize<_ih9sb8u2.WorkoutSyncResult>(data['data']);
+    }
+    if (dataClassName.startsWith('serverpod_auth_core.')) {
+      data['className'] = dataClassName.substring(20);
+      return _iacc.Protocol().deserializeByClassName(data);
+    }
+    if (dataClassName.startsWith('serverpod_auth_idp.')) {
+      data['className'] = dataClassName.substring(19);
+      return _iaic.Protocol().deserializeByClassName(data);
+    }
+    return super.deserializeByClassName(data);
+  }
+
+  void _registerHostProtocols() {
+    _iacc.Protocol().registerHostProtocol('move', this);
+    _iaic.Protocol().registerHostProtocol('move', this);
+  }
+
+  @override
+  String getModuleName() => 'move';
+
+  /// Maps any `Record`s known to this [Protocol] to their JSON representation
+  ///
+  /// Throws in case the record type is not known.
+  ///
+  /// This method will return `null` (only) for `null` inputs.
+  Map<String, dynamic>? mapRecordToJson(Record? record) {
+    if (record == null) {
+      return null;
+    }
+    try {
+      return _iacc.Protocol().mapRecordToJson(record);
+    } catch (_) {}
+    try {
+      return _iaic.Protocol().mapRecordToJson(record);
+    } catch (_) {}
+    throw Exception('Unsupported record type ${record.runtimeType}');
+  }
+}

@@ -1,0 +1,5 @@
+.dart_tool/
+config/passwords.yaml
+serverpod_database/
+data/
+*.log

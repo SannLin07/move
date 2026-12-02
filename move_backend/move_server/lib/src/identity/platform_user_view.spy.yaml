@@ -1,0 +1,7 @@
+class: PlatformUserView
+fields:
+  id: UuidValue
+  displayName: String
+  email: String
+  blocked: bool
+  administrator: bool

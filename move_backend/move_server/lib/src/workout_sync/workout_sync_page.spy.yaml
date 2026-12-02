@@ -1,0 +1,5 @@
+class: WorkoutSyncPage
+fields:
+  cursor: UuidValue?
+  hasMore: bool
+  changes: List<WorkoutSyncChange>

@@ -1,0 +1,33 @@
+class: WorkoutAssignment
+table: move_workout_assignment
+serverOnly: true
+fields:
+  id: UuidValue?, defaultPersist=random
+  organizationId: UuidValue, relation(parent=move_organization, onDelete=Cascade)
+  membershipId: UuidValue, relation(parent=move_organization_membership, onDelete=Cascade)
+  workoutId: UuidValue
+  assignedByMembershipId: UuidValue?, relation(parent=move_organization_membership, onDelete=SetNull)
+  templateVersionId: UuidValue?, relation(parent=move_workout_template_version, onDelete=Restrict)
+  programId: UuidValue?, relation(parent=move_workout_program, onDelete=Cascade)
+  sourceSlotId: UuidValue?
+  title: String
+  day: String
+  status: String
+  planningTimezone: String
+  timezoneInferred: bool
+  tutorial: String?
+  revision: int
+  deleted: bool
+  updatedAt: DateTime
+indexes:
+  move_workout_org_id:
+    fields: organizationId, id
+    unique: true
+  move_workout_org_workout:
+    fields: organizationId, workoutId
+    unique: true
+  move_workout_history:
+    fields: organizationId, membershipId, day
+  move_workout_program_slot:
+    fields: organizationId, programId, sourceSlotId
+    unique: true
